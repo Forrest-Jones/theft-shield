@@ -1,0 +1,15 @@
+TITLE
+TheftShield: Protect Your Stuff, Get It Back
+
+SHORT DESCRIPTION (<=500 chars)
+TheftShield helps regular people beat thieves and get stolen stuff back. Log valuables with photos, serials, IMEIs and VINs. Lock down an iPhone or Android with official, linked steps. If you're robbed, a timed first-hour SOS checklist tells you what to do next, and one tap prints a police and insurance report. Risk scores cover porch, car, home, bike and servers, plus a Break-in Lab simulation. Free, offline and private: nothing leaves your device.
+(453 characters)
+
+PITCH (1 paragraph)
+Phone snatchings, porch pirates, catalytic-converter thieves and bike thieves all count on the same thing: the victim isn't ready. Most stolen property never comes home because owners can't prove it's theirs, and the first hour after a phone theft decides whether the thief also empties a bank account. TheftShield fixes both sides. Before a theft, a Property Vault stores photos, serials, IMEIs and VINs on your device; a Phone Lockdown wizard walks you through Stolen Device Protection, Android Theft Detection Lock, SIM PINs and carrier port-out locks, each linked to the official Apple, Google, FCC or CISA guide; and risk scorecards for porch, car, home, bike and servers turn every weak spot into a quick win. After a theft, a "Just got robbed" SOS mode starts a clock and walks you through the first hour in order of urgency (lock the phone, block the IMEI, freeze cards and credit, file a report) and builds a printable police and insurance report in one tap. A Break-in Lab shows, safely, how bots break into a server left open to the internet and how key-only SSH, firewalls and fail2ban stop them. It's defensive only, with no tracking of other people. It's free, works offline, keeps everything on your device, and is open source under MIT.
+
+LINKS
+Live: https://forrest-jones.github.io/theft-shield/
+Code: https://github.com/Forrest-Jones/theft-shield
+Cover: cover.png (1800x1200) · Social: social.png (1200x630)
+Author: Forrest Jones

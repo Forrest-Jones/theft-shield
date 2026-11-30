@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TheftShield: Protect Your Stuff, Get It Back</title>
+<meta name="description" content="A free, offline anti-theft kit: log your valuables with serials and photos, lock down your phone before a thief gets it, follow a timed first-hour checklist if you're robbed, and print a police and insurance report in one tap.">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:title" content="TheftShield: Protect Your Stuff, Get It Back">
+<meta property="og:description" content="Log your valuables, lock down your phone, and know exactly what to do in the first hour after a theft. Free, private, offline.">
+<meta property="og:image" content="https://forrest-jones.github.io/theft-shield/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand"><img src="icon.svg" alt="" width="30" height="30"><span>Theft<b>Shield</b></span></div>
+  <button class="sos-pill" data-go="sos" aria-label="Open the Just got robbed checklist">🚨 Just got robbed</button>
+</header>
+<div id="demoBanner" class="demo" role="status" hidden>
+  <span>You're looking at demo data.</span>
+  <button id="startFresh" class="btn small">Start fresh</button>
+</div>
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<section id="view-home" class="view" aria-labelledby="h-home">
+  <h1 id="h-home" class="sr-only">Home</h1>
+  <div class="hero card">
+    <div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="shieldRing"/></svg>
+      <div class="ring-label"><strong id="shieldScore">0</strong><span>Shield score</span></div></div>
+    <div class="hero-text">
+      <h2 id="shieldTitle">Let's lock things down</h2>
+      <p id="shieldSub" class="muted"></p>
+      <div class="mini-stats">
+        <div><strong id="stItems">0</strong><span>items logged</span></div>
+        <div><strong id="stValue">$0</strong><span>protected</span></div>
+        <div><strong id="stLock">0%</strong><span>phone lockdown</span></div>
+      </div>
+    </div>
+  </div>
+  <h2 class="sec">Your next best moves</h2>
+  <ol id="nextMoves" class="moves"></ol>
+  <h2 class="sec">Risk by area</h2>
+  <div id="homeRisk" class="risk-grid"></div>
+  <div class="card reel">
+    <h3>Why this matters</h3>
+    <p class="muted">Most stolen stuff never comes back because owners can't prove it's theirs. A serial number, a photo and a receipt turn “a black bike” into evidence. And the first hour after a phone theft decides whether a thief gets your bank account too.</p>
+  </div>
+</section>
+
+<!-- VAULT -->
+<section id="view-vault" class="view" aria-labelledby="h-vault" hidden>
+  <div class="view-head"><h1 id="h-vault">Property Vault</h1><button id="addItem" class="btn primary">+ Add item</button></div>
+  <p class="muted">Saved only on this device. Nothing is uploaded.</p>
+  <div class="toolbar">
+    <input id="vaultSearch" type="search" placeholder="Search name, serial, IMEI, VIN" aria-label="Search vault">
+    <button id="openReport" class="btn">🧾 Police &amp; insurance report</button>
+  </div>
+  <div id="vaultTotals" class="totals"></div>
+  <ul id="vaultList" class="items"></ul>
+  <details class="card backup"><summary>Backup &amp; restore</summary>
+    <p class="muted">Keep a copy somewhere other than this phone (email it to yourself or save it to cloud storage). If the phone is stolen, your list survives.</p>
+    <div class="row"><button id="exportJson" class="btn">⬇ Download backup</button>
+    <label class="btn file">⬆ Restore backup<input id="importJson" type="file" accept="application/json" hidden></label></div>
+  </details>
+</section>
+
+<!-- LOCKDOWN -->
+<section id="view-lock" class="view" aria-labelledby="h-lock" hidden>
+  <div class="view-head"><h1 id="h-lock">Phone Lockdown</h1><span class="badge" id="lockPct">0%</span></div>
+  <p class="muted">Ten minutes now beats a drained bank account later. Every step links to the official guide.</p>
+  <div class="seg" role="tablist" aria-label="Phone type">
+    <button role="tab" data-os="iphone" aria-selected="true">iPhone</button>
+    <button role="tab" data-os="android" aria-selected="false">Android</button>
+  </div>
+  <ol id="lockList" class="steps"></ol>
+  <h2 class="sec">Accounts &amp; carrier (everyone)</h2>
+  <ol id="acctList" class="steps"></ol>
+</section>
+
+<!-- SOS -->
+<section id="view-sos" class="view" aria-labelledby="h-sos" hidden>
+  <div class="view-head"><h1 id="h-sos">Just got robbed</h1></div>
+  <div class="card danger"><strong>In danger or hurt? Call 911 now.</strong> Don't chase or confront anyone. Let police recover property.</div>
+  <p class="muted">What was taken? Pick everything that applies.</p>
+  <div id="sosPick" class="chips" role="group" aria-label="What was stolen"></div>
+  <div class="card clock">
+    <div><span class="muted">Time since theft</span><div id="sosClock" class="clock-num" aria-live="off">--:--</div></div>
+    <div class="row"><button id="sosStart" class="btn danger-btn">Start the clock</button><button id="sosReset" class="btn small">Reset</button></div>
+  </div>
+  <ol id="sosList" class="steps sos"></ol>
+  <label class="field">Incident notes (time, place, what happened, report #)
+    <textarea id="sosNotes" rows="3" placeholder="e.g. 6:40 pm, Main St bus stop, phone grabbed from hand, report #24-118"></textarea></label>
+  <button class="btn primary wide" data-report>🧾 Build police &amp; insurance report</button>
+</section>
+
+<!-- RISK -->
+<section id="view-risk" class="view" aria-labelledby="h-risk" hidden>
+  <div class="view-head"><h1 id="h-risk">Risk check</h1></div>
+  <p class="muted">Answer honestly. Each “no” becomes a quick win.</p>
+  <div id="riskTabs" class="chips" role="tablist" aria-label="Area"></div>
+  <div id="riskCard" class="card"></div>
+  <div id="lab" class="card lab" hidden>
+    <h3>🖥️ Break-in Lab: leave a server open and watch</h3>
+    <p class="muted">A server on the public internet gets hit by automated password-guessing bots, often within minutes of going online. Flip the defenses and see what gets through. <em>Simulation only: no real network traffic, and every IP is from a reserved documentation range.</em></p>
+    <div class="toggles" id="labToggles"></div>
+    <div class="row"><button id="labRun" class="btn primary">▶ Put server online</button><span id="labStatus" class="lab-status" role="status"></span></div>
+    <div class="lab-stats"><div><strong id="labTries">0</strong><span>login attempts</span></div><div><strong id="labBlocked">0</strong><span>blocked</span></div><div><strong id="labBanned">0</strong><span>IPs banned</span></div></div>
+    <pre id="labLog" class="log" aria-label="Simulated auth log" tabindex="0"></pre>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="view-report" class="view" aria-labelledby="h-report" hidden>
+  <div class="view-head no-print"><h1 id="h-report">Police &amp; insurance report</h1><button class="btn" data-go="vault">← Back</button></div>
+  <div class="card no-print">
+    <div class="grid2">
+      <label class="field">Owner name<input id="rName" autocomplete="name"></label>
+      <label class="field">Phone or email<input id="rContact" autocomplete="email"></label>
+      <label class="field">Date &amp; time of theft<input id="rWhen" type="datetime-local"></label>
+      <label class="field">Location<input id="rWhere"></label>
+      <label class="field">Police report #<input id="rCase"></label>
+      <label class="field">Include<select id="rScope"><option value="stolen">Items marked stolen</option><option value="all">Every item in the Vault</option></select></label>
+    </div>
+    <div class="row"><button id="printReport" class="btn primary">🖨 Print / save as PDF</button><button id="copyReport" class="btn">📋 Copy as text</button></div>
+  </div>
+  <article id="reportDoc" class="report"></article>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Main">
+  <button data-go="home" aria-current="page"><span aria-hidden="true">🛡️</span>Home</button>
+  <button data-go="vault"><span aria-hidden="true">🗄️</span>Vault</button>
+  <button data-go="lock"><span aria-hidden="true">🔒</span>Lockdown</button>
+  <button data-go="sos" class="tab-sos"><span aria-hidden="true">🚨</span>SOS</button>
+  <button data-go="risk"><span aria-hidden="true">📊</span>Risk</button>
+</nav>
+
+<dialog id="itemDlg" aria-labelledby="dlgTitle">
+  <form id="itemForm" method="dialog">
+    <h2 id="dlgTitle">Add item</h2>
+    <div class="photo-pick"><div id="photoPrev" class="thumb big" aria-hidden="true">📷</div>
+      <label class="btn file">Add photo<input id="itemPhoto" type="file" accept="image/*" capture="environment" hidden></label></div>
+    <div class="grid2">
+      <label class="field">Name *<input name="name" required placeholder="e.g. Blue Trek bike"></label>
+      <label class="field">Category<select name="cat"></select></label>
+      <label class="field">Make / brand<input name="make"></label>
+      <label class="field">Model<input name="model"></label>
+      <label class="field">Serial number<input name="serial" autocapitalize="characters"></label>
+      <label class="field" data-show="phone">IMEI <small>(dial *#06#)</small><input name="imei" inputmode="numeric"></label>
+      <label class="field" data-show="car">VIN<input name="vin" autocapitalize="characters" maxlength="17"></label>
+      <label class="field" data-show="car">License plate<input name="plate" autocapitalize="characters"></label>
+      <label class="field">Color<input name="color"></label>
+      <label class="field">Value ($)<input name="value" type="number" min="0" step="1" inputmode="decimal"></label>
+      <label class="field">Purchase date<input name="bought" type="date"></label>
+      <label class="field">Bought from<input name="store"></label>
+    </div>
+    <label class="field">Marks, damage, engravings, stickers<textarea name="marks" rows="2"></textarea></label>
+    <label class="check"><input type="checkbox" name="stolen"> This item has been stolen</label>
+    <div class="dlg-actions"><button type="button" id="delItem" class="btn ghost-danger">Delete</button><span></span><button type="button" id="cancelItem" class="btn">Cancel</button><button type="submit" class="btn primary">Save</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer class="foot no-print">TheftShield by Forrest Jones · MIT · Your data never leaves this device · <a href="https://github.com/Forrest-Jones/theft-shield">Source</a></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
