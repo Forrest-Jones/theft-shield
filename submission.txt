@@ -11,5 +11,6 @@ Phone snatchings, porch pirates, catalytic-converter thieves and bike thieves al
 LINKS
 Live: https://forrest-jones.github.io/theft-shield/
 Code: https://github.com/Forrest-Jones/theft-shield
+Demo video: demo/theftshield-demo.mp4 (1:40, silent with captions; upload to YouTube/Vimeo for Devpost)
 Cover: cover.png (1800x1200) · Social: social.png (1200x630)
 Author: Forrest Jones

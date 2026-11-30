@@ -2,7 +2,8 @@
 
 ![TheftShield cover](cover.png)
 
-**Live app:** https://forrest-jones.github.io/theft-shield/
+**Live app:** https://forrest-jones.github.io/theft-shield/  
+**Demo video (1:40, silent with captions):** [demo/theftshield-demo.mp4](demo/theftshield-demo.mp4)
 
 Most stolen property never comes back because the owner can't prove it's theirs, and the first hour after a phone theft decides whether a thief also gets into your bank account. TheftShield is a free, offline, private anti-theft kit for regular people: get ready before a theft, and know exactly what to do after one.
 
